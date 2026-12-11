@@ -270,6 +270,113 @@
     </button>
   </div>
 </main>
+<!-- Подключаем Firebase SDK и логику регистрации -->
+<script type="module">
+  // Импорт функций Firebase
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-</body>
+  // ВАШ КОНФИГ ИЗ FIREBASE (я скопировал его с вашего скриншота)
+  const firebaseConfig = {
+    apiKey: "AIzaSyBhrsacbmvuJHa4NbRXt24WacVf_z-GyMU",
+    authDomain: "yorkvisual-2c3da.firebaseapp.com",
+    projectId: "yorkvisual-2c3da",
+    storageBucket: "yorkvisual-2c3da.firebasestorage.app",
+    messagingSenderId: "227227773150",
+    appId: "1:227227773150:web:6d885c4dee23665181fa4f",
+    measurementId: "G-D3W2R4ZNG4"
+  };
+
+  // Инициализация Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // Обработка кнопки регистрации (добавьте саму форму с id="btn-register" на страницу)
+  const regBtn = document.getElementById('btn-register');
+  
+  if (regBtn) {
+    regBtn.addEventListener('click', (e) => {
+      e.preventDefault(); 
+      
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+      const messageEl = document.getElementById('reg-message');
+
+      if (password.length < 6) {
+        messageEl.textContent = "Пароль должен быть не менее 6 символов.";
+        messageEl.style.color = "#ff6b6b";
+        return;
+      }
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          messageEl.textContent = `Успех! Аккаунт ${userCredential.user.email} создан.`;
+          messageEl.style.color = "#3ee0c3";
+        })
+        .catch((error) => {
+          if (error.code === 'auth/email-already-in-use') {
+            messageEl.textContent = "Этот email уже зарегистрирован.";
+          } else if (error.code === 'auth/invalid-email') {
+            messageEl.textContent = "Некорректный формат email.";
+          } else {
+            messageEl.textContent = "Ошибка: " + error.message;
+          }
+          messageEl.style.color = "#ff6b6b";
+        });
+    });
+  }
+</script>
+</body><script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  // Ваши ключи из Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyBhrsacbmvuJHa4NbRXt24WacVf_z-GyMU",
+    authDomain: "yorkvisual-2c3da.firebaseapp.com",
+    projectId: "yorkvisual-2c3da",
+    storageBucket: "yorkvisual-2c3da.firebasestorage.app",
+    messagingSenderId: "227227773150",
+    appId: "1:227227773150:web:6d885c4dee23665181fa4f",
+    measurementId: "G-D3W2R4ZNG4"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // Логика кнопки
+  document.getElementById('btn-register').addEventListener('click', (e) => {
+    e.preventDefault(); 
+    
+    const email = document.getElementById('reg-email').value;
+    const password = document.getElementById('reg-password').value;
+    const messageEl = document.getElementById('reg-message');
+
+    if (password.length < 6) {
+      messageEl.textContent = "Пароль должен быть не менее 6 символов.";
+      messageEl.style.color = "#ff6b6b";
+      return;
+    }
+
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        messageEl.textContent = `Успех! Аккаунт создан.`;
+        messageEl.style.color = "#3ee0c3";
+        document.getElementById('reg-email').value = '';
+        document.getElementById('reg-password').value = '';
+      })
+      .catch((error) => {
+        if (error.code === 'auth/email-already-in-use') {
+          messageEl.textContent = "Этот email уже зарегистрирован.";
+        } else if (error.code === 'auth/invalid-email') {
+          messageEl.textContent = "Некорректный формат email.";
+        } else if (error.code === 'auth/weak-password') {
+           messageEl.textContent = "Слишком слабый пароль.";
+        } else {
+          messageEl.textContent = "Ошибка: " + error.message;
+        }
+        messageEl.style.color = "#ff6b6b";
+      });
+  });
+</script>
 </html>
